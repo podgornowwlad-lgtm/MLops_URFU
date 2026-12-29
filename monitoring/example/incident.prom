@@ -1,0 +1,12 @@
+# HELP bank_churn_f1 F1 on the last labelled batch
+# TYPE bank_churn_f1 gauge
+bank_churn_f1 0.5726083964211975
+# HELP bank_churn_recall Share of actual churners selected
+# TYPE bank_churn_recall gauge
+bank_churn_recall 0.4765177548682703
+# HELP bank_churn_product_psi PSI for NumOfProducts versus reference
+# TYPE bank_churn_product_psi gauge
+bank_churn_product_psi 1.566142624650395
+# HELP bank_churn_missed False negatives in the last labelled batch
+# TYPE bank_churn_missed gauge
+bank_churn_missed 1828.0

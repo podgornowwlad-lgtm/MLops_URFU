@@ -1,0 +1,24 @@
+rule_files:
+  - alerts.yml
+evaluation_interval: 5s
+tests:
+  - name: F1 stays quiet on the boundary, fires after 15s and then clears
+    interval: 5s
+    input_series:
+      - series: 'bank_churn_f1{job="bank-churn"}'
+        values: '0.58 0.5726 0.5726 0.5726 0.5726 0.6856'
+    alert_rule_test:
+      - eval_time: 15s
+        alertname: BankChurnLowF1
+        exp_alerts: []
+      - eval_time: 20s
+        alertname: BankChurnLowF1
+        exp_alerts:
+          - exp_labels:
+              severity: critical
+              job: bank-churn
+            exp_annotations:
+              summary: "F1 ниже 0,58. Проверить выгрузку до запуска кампании."
+      - eval_time: 25s
+        alertname: BankChurnLowF1
+        exp_alerts: []

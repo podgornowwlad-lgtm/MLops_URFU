@@ -1,0 +1,26 @@
+[
+  {
+    "name": "BankChurnLowF1",
+    "query": "bank_churn_f1{job=\"bank-churn\"} < 0.58",
+    "duration": 15,
+    "state": "inactive",
+    "health": "ok",
+    "alerts": []
+  },
+  {
+    "name": "BankChurnLowRecall",
+    "query": "bank_churn_recall{job=\"bank-churn\"} < 0.75",
+    "duration": 15,
+    "state": "inactive",
+    "health": "ok",
+    "alerts": []
+  },
+  {
+    "name": "BankChurnProductDrift",
+    "query": "bank_churn_product_psi{job=\"bank-churn\"} > 0.2",
+    "duration": 15,
+    "state": "inactive",
+    "health": "ok",
+    "alerts": []
+  }
+]

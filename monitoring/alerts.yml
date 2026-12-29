@@ -1,0 +1,24 @@
+groups:
+  - name: bank-churn
+    rules:
+      - alert: BankChurnLowF1
+        expr: bank_churn_f1{job="bank-churn"} < 0.58
+        for: 15s
+        labels:
+          severity: critical
+        annotations:
+          summary: "F1 ниже 0,58. Проверить выгрузку до запуска кампании."
+      - alert: BankChurnLowRecall
+        expr: bank_churn_recall{job="bank-churn"} < 0.75
+        for: 15s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Модель находит менее 75% ушедших клиентов."
+      - alert: BankChurnProductDrift
+        expr: bank_churn_product_psi{job="bank-churn"} > 0.20
+        for: 15s
+        labels:
+          severity: warning
+        annotations:
+          summary: "Изменилось распределение числа продуктов. Проверить агрегацию."
