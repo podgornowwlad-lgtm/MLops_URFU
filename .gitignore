@@ -1,0 +1,16 @@
+.venv/
+.env
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.coverage*
+coverage.xml
+catboost_info/
+.DS_Store
+data/
+models/
+reports/
+build/
+dist/

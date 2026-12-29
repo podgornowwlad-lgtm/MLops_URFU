@@ -52,6 +52,13 @@ seaborn = "^0.13"
 phik = "^0.12"
 shap = "^0.47"
 
+[tool.poetry.group.monitoring]
+optional = true
+
+[tool.poetry.group.monitoring.dependencies]
+evidently = "0.7.23"
+prometheus-client = "^0.26.0"
+
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]
 build-backend = "poetry.core.masonry.api"
@@ -60,6 +67,7 @@ build-backend = "poetry.core.masonry.api"
 # Таски: `poetry run poe <task>` (кроссплатформенная замена Makefile)
 # =====================================================================================
 [tool.poe.tasks]
+monitor = { cmd = "python -m bank_churn monitor", help = "ДЗ №4. Проверить качество и дрейф" }
 hooks = { cmd = "pre-commit install", help = "Установить git-хуки (pre-commit + pre-push)" }
 format = { sequence = ["isort .", "black ."], default_item_type = "cmd", help = "Отформатировать код" }
 lint = { cmd = "pre-commit run --all-files", help = "Прогнать все pre-commit хуки" }
@@ -106,7 +114,7 @@ warn_unused_ignores = true
 warn_redundant_casts = true
 
 [[tool.mypy.overrides]]
-module = ["sklearn.*", "catboost.*", "joblib.*"]
+module = ["sklearn.*", "catboost.*", "joblib.*", "evidently.*", "prometheus_client.*"]
 ignore_missing_imports = true
 
 [tool.bandit]
