@@ -1,0 +1,71 @@
+[
+  {
+    "name": "BankChurnLowF1",
+    "query": "bank_churn_f1{job=\"bank-churn\"} < 0.58",
+    "duration": 15,
+    "state": "firing",
+    "health": "ok",
+    "alerts": [
+      {
+        "labels": {
+          "alertname": "BankChurnLowF1",
+          "instance": "127.0.0.1:9214",
+          "job": "bank-churn",
+          "severity": "critical"
+        },
+        "annotations": {
+          "summary": "F1 ниже 0,58. Проверить выгрузку до запуска кампании."
+        },
+        "state": "firing",
+        "activeAt": "2026-12-29T09:54:06.074266732Z",
+        "value": "5.726083964211975e-01"
+      }
+    ]
+  },
+  {
+    "name": "BankChurnLowRecall",
+    "query": "bank_churn_recall{job=\"bank-churn\"} < 0.75",
+    "duration": 15,
+    "state": "firing",
+    "health": "ok",
+    "alerts": [
+      {
+        "labels": {
+          "alertname": "BankChurnLowRecall",
+          "instance": "127.0.0.1:9214",
+          "job": "bank-churn",
+          "severity": "critical"
+        },
+        "annotations": {
+          "summary": "Модель находит менее 75% ушедших клиентов."
+        },
+        "state": "firing",
+        "activeAt": "2026-12-29T09:54:06.074266732Z",
+        "value": "4.765177548682703e-01"
+      }
+    ]
+  },
+  {
+    "name": "BankChurnProductDrift",
+    "query": "bank_churn_product_psi{job=\"bank-churn\"} > 0.2",
+    "duration": 15,
+    "state": "firing",
+    "health": "ok",
+    "alerts": [
+      {
+        "labels": {
+          "alertname": "BankChurnProductDrift",
+          "instance": "127.0.0.1:9214",
+          "job": "bank-churn",
+          "severity": "warning"
+        },
+        "annotations": {
+          "summary": "Изменилось распределение числа продуктов. Проверить агрегацию."
+        },
+        "state": "firing",
+        "activeAt": "2026-12-29T09:54:06.074266732Z",
+        "value": "1.566142624650395e+00"
+      }
+    ]
+  }
+]
