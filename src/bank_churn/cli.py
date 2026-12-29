@@ -1,4 +1,4 @@
-"""Командная строка ``bank-churn``: compare / train / predict."""
+"""Командная строка ``bank-churn``: compare / train / predict / monitor."""
 
 from pathlib import Path
 from typing import Annotated
@@ -79,3 +79,31 @@ def predict(
     configure_logging(settings.log_level)
     predictions = run_prediction(settings, input_path, output, threshold)
     typer.echo(f"Сохранено {len(predictions)} прогнозов: {output}")
+
+
+@app.command()
+def monitor(
+    config: ConfigOption = None,
+    serve: Annotated[bool, typer.Option(help="Экспорт метрик на 127.0.0.1:9214.")] = False,
+    restore_after: Annotated[
+        int, typer.Option(min=0, help="Секунд до исправления данных. 0 — оставить инцидент.")
+    ] = 0,
+) -> None:
+    """Проверить сохранённую модель и воспроизвести ошибку в числе продуктов."""
+    from bank_churn.monitoring import BatchExporter, run_monitoring
+
+    if restore_after and not serve:
+        raise typer.BadParameter("--restore-after требует --serve")
+    settings, cfg = _bootstrap(config)
+    try:
+        stages = run_monitoring(settings, cfg)["stages"]
+    except ModuleNotFoundError as exc:
+        raise typer.BadParameter("Выполните poetry install --with monitoring") from exc
+    for name, row in stages.items():
+        typer.echo(
+            f"{name:10} F1={row['f1']:.4f} recall={row['recall']:.4f} "
+            f"contacts={row['contacts']} missed={row['missed']}"
+        )
+    typer.echo(f"Отчёты: {settings.reports_dir / 'monitoring'}")
+    if serve:
+        BatchExporter().serve(stages, restore_after)
