@@ -1,3 +1,4 @@
+from importlib.util import find_spec
 from pathlib import Path
 
 import pandas as pd
@@ -36,7 +37,7 @@ def test_help_lists_commands() -> None:
     result = runner.invoke(app, ["--help"])
 
     assert result.exit_code == 0
-    for command in ("compare", "train", "predict"):
+    for command in ("compare", "train", "predict", "monitor"):
         assert command in result.output
 
 
@@ -66,3 +67,22 @@ def test_missing_config_fails_cleanly(cli_config: Path) -> None:
     result = runner.invoke(app, ["train", "-c", "no_such.yaml"])
 
     assert result.exit_code != 0
+
+
+def test_monitor_requires_server_for_recovery() -> None:
+    result = runner.invoke(app, ["monitor", "--restore-after", "20"])
+    assert result.exit_code != 0
+    assert "--serve" in result.output
+
+
+def test_monitor_command(cli_config: Path, settings: Settings) -> None:
+    trained = runner.invoke(app, ["train", "-c", str(cli_config), "--n-trials", "1"])
+    assert trained.exit_code == 0
+    result = runner.invoke(app, ["monitor", "-c", str(cli_config)])
+    if find_spec("evidently") is None or find_spec("prometheus_client") is None:
+        assert result.exit_code != 0
+        assert "poetry install --with monitoring" in result.output
+        return
+    assert result.exit_code == 0, result.output
+    assert "incident" in result.output
+    assert (settings.reports_dir / "monitoring" / "repaired.prom").exists()
